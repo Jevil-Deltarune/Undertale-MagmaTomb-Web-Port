@@ -1,0 +1,48 @@
+# Undertale: Magma-Tomb Web Port
+
+A browser-based port of the **Undertale Magma-Tomb** mod. The web port was
+prepared on December 9, 2026.
+
+## Features
+
+- Runs in a desktop web browser with no separate game-runner installation.
+- Loads the game directly from the included `Magma-Tomb` folder.
+- Lets you add the matching Undertale music and sound effects from your own
+  files.
+- Saves progress in browser storage. Save files can also be exported and
+  imported using the buttons above the game.
+- Displays a loading progress bar while preparing the game.
+
+## Download
+
+[Download the web port as a ZIP file](https://github.com/Jevil-Deltarune/FeedAndGrowFishPort/archive/refs/heads/main.zip)
+
+The ZIP contains the `Magma-Tomb` folder. **Extract the ZIP before playing**;
+the game will not run from inside the compressed archive.
+
+## Setup
+
+1. Download and extract the ZIP linked above.
+2. Open the extracted `Magma-Tomb` folder.
+3. Open `index.html` in a modern desktop browser, such as Chrome or Edge.
+4. On the loading screen, choose **UPLOAD GAME FOLDER** and select the
+   extracted `Magma-Tomb` folder.
+5. To add audio, choose **UPLOAD MUSIC FOLDER** and/or
+   **UPLOAD SOUND EFFECTS FOLDER**, then select folders containing your
+   corresponding audio files.
+6. When the game files finish loading, click **START GAME**.
+
+Use **EXPORT SAVE** to back up your progress as a file, or **IMPORT SAVE** to
+restore a save. Browser saves are kept in that browser's storage on that
+device.
+
+## Credits and licenses
+
+The mod was created by [Story_Of_Undertale](https://gamebanana.com/mods/708798).
+This package uses Butterscotch, an open-source Undertale runner licensed under
+AGPL-3.0, and the `coi-serviceworker` helper, licensed under MIT. See the
+included `NOTICE.txt` and license files for details.
+
+**Important:** You must provide your own legally obtained Undertale music
+(`.ogg`) and sound effects (`.wav` and/or `.ogg`) files. They are not included
+with this web port.
