@@ -11,6 +11,7 @@ A browser-based port of the **Undertale Magma-Tomb** mod.
 - Saves progress in browser storage. Save files can also be exported and
   imported using the buttons above the game. (Or by going into /Magma-Tomb/Game-Save/ and copying file0, file9, and Undertale.ini into a safe place in your files)
 - Displays a loading progress bar while preparing the game.
+- If there is no Game-Save folder inside of the extracted Magma-Tomb folder it will automatically make one when you start the game after uploading the game files.
 
 ## Download
 
