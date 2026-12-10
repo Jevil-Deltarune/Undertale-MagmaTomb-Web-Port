@@ -14,7 +14,7 @@ A browser-based port of the **Undertale Magma-Tomb** mod.
 
 ## Download
 
-[Download the web port as a ZIP file](https://github.com/Jevil-Deltarune/FeedAndGrowFishPort/archive/refs/heads/main.zip)
+[Download the web port as a ZIP file](https://github.com/Jevil-Deltarune/Undertale-MagmaTomb-Web-Port/releases/download/Magma/Magma-Tomb.zip)
 
 The ZIP contains the `Magma-Tomb` folder. **Extract the ZIP before playing**;
 the game will not run from inside the compressed archive.
