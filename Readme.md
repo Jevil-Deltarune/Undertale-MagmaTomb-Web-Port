@@ -45,3 +45,4 @@ included `NOTICE.txt` and license files for details.
 **Important:** You must provide your own legally obtained Undertale music
 (`.ogg`) and sound effects (`.wav` and/or `.ogg`) files. They are not included
 with this web port.
+I DO NOT CONDONE PIRACY OF ANY KIND GET THE SOUNDTRACK LEGALLY FROM MATERIA MUSIC
