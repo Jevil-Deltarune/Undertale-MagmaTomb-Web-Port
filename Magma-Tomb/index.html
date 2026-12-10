@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="icon.png">
+  <title>Undertale Magmatomb</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; background: #000; color: #fff; }
+    body { display: grid; place-items: center; overflow: hidden; font-family: Arial, sans-serif; }
+    #game-shell { position: relative; width: min(100vw, calc(100vh * 4 / 3)); aspect-ratio: 4 / 3; }
+    canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; outline: none; }
+    #loading {
+      position: absolute; inset: 0; display: grid; place-items: center; padding: 24px;
+      background: #000; text-align: center;
+    }
+    #loading[hidden] { display: none; }
+    #panel { width: min(430px, 100%); }
+    h1 { margin: 0 0 18px; font-size: clamp(22px, 5vw, 36px); letter-spacing: 0; }
+    #status { min-height: 42px; margin: 0 0 14px; color: #c8c8c8; line-height: 1.4; }
+    progress { width: 100%; height: 14px; accent-color: #fff; }
+    button {
+      min-width: 180px; margin-top: 20px; padding: 11px 18px; border: 2px solid #fff;
+      background: #000; color: #fff; font: 700 16px Arial, sans-serif; cursor: pointer;
+    }
+    button:hover, button:focus-visible { background: #fff; color: #000; }
+    button[hidden], input[hidden] { display: none; }
+    #save-actions {
+      position: fixed; top: max(10px, env(safe-area-inset-top));
+      left: max(10px, env(safe-area-inset-left)); z-index: 20;
+      display: flex; gap: 8px;
+    }
+    #save-actions button { min-width: 0; margin: 0; padding: 8px 12px; font-size: 14px; }
+    #save-status {
+      position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 42px);
+      left: max(10px, env(safe-area-inset-left)); z-index: 20;
+      margin: 0; color: #fff; font-size: 12px; text-shadow: 0 1px 3px #000;
+    }
+    #upload-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    #upload-buttons button { min-width: 0; padding-inline: 8px; font-size: 12px; }
+    #choose-sound-effects { grid-column: 1 / -1; }
+    #error { color: #ff6969; white-space: pre-wrap; }
+    #folder-name, #music-name { overflow-wrap: anywhere; color: #aaa; font-size: 13px; }
+    #sound-effects-name { overflow-wrap: anywhere; color: #aaa; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <nav id="save-actions" aria-label="Save file actions">
+    <button id="export-save" type="button">EXPORT SAVE</button>
+    <button id="import-save-button" type="button">IMPORT SAVE</button>
+    <input id="import-save" type="file" accept="application/json,.json" hidden>
+  </nav>
+  <p id="save-status" role="status" aria-live="polite"></p>
+  <main id="game-shell">
+    <canvas id="game" width="640" height="480" tabindex="0" aria-label="Undertale Magmatomb"></canvas>
+    <section id="loading" aria-live="polite">
+      <div id="panel">
+        <h1>UNDERTALE MAGMATOMB</h1>
+        <p id="status">Choose the Magma-Tomb folder to load the game.</p>
+        <progress id="progress" max="1" value="0"></progress>
+        <input id="folder" type="file" webkitdirectory directory multiple hidden>
+        <input id="music" type="file" webkitdirectory directory multiple hidden>
+        <input id="sound-effects" type="file" webkitdirectory directory multiple hidden>
+        <p id="folder-name"></p>
+        <p id="music-name"></p>
+        <p id="sound-effects-name"></p>
+        <p id="music-help">Matching .ogg mus_ tracks are loaded; unrelated OGG files are ignored.</p>
+        <p id="sound-effects-help">Sound effects folders can contain .wav and .ogg files.</p>
+        <p id="error" hidden></p>
+        <div id="upload-buttons">
+          <button id="choose-folder" type="button">UPLOAD GAME FOLDER</button>
+          <button id="choose-music" type="button">UPLOAD MUSIC FOLDER</button>
+          <button id="choose-sound-effects" type="button">UPLOAD SOUND EFFECTS FOLDER</button>
+        </div>
+        <button id="start" type="button" hidden>START GAME</button>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
